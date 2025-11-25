@@ -1,0 +1,140 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  font-family: "微软雅黑", sans-serif;
+  background: radial-gradient(circle at 50% 45%, #fef6f9 0%, #cbeeff 100%);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.msg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 16px 26px;
+  border-radius: 18px;
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(16px, 3.5vmin, 28px);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+  opacity: 0;
+  transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(.7) rotate(var(--rot));
+  animation: fly var(--dur) cubic-bezier(.25, .7, .3, 1) var(--delay) both;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .25);
+}
+
+@keyframes fly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(.7) rotate(var(--rot));
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  55% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(calc(var(--dx)*.1), calc(var(--dy)*.1)) scale(1.02);
+  }
+
+  90% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(0, 0) scale(1) rotate(0deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0, 0) scale(1.03);
+  }
+}
+
+.center-title {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: 800;
+  letter-spacing: .12em;
+  font-size: clamp(18px, 4vmin, 28px);
+  color: rgba(255, 105, 180, .7);
+  text-shadow: 0 2px 10px rgba(255, 105, 180, .18);
+  opacity: .0;
+  pointer-events: none;
+  animation: titleIn 1.2s ease 0.8s both;
+}
+
+@keyframes titleIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -55%);
+  }
+
+  to {
+    opacity: .95;
+    transform: translate(-50%, -50%);
+  }
+}
+
+
+.replay {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .4);
+  backdrop-filter: blur(8px);
+  color: #222;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .25);
+}
+
+
+.petal {
+  position: fixed;
+  top: -20px;
+  color: #ffc0cb;
+  /* 粉色花瓣，可修改颜色 */
+  font-size: clamp(12px, 2vmin, 20px);
+  /* 自适应大小 */
+  opacity: 0;
+  pointer-events: none;
+  /* 不影响点击 */
+  z-index: 0;
+  /* 不遮挡其他元素 */
+  text-shadow: 0 0 8px rgba(255, 180, 200, .6);
+  /* 轻微发光 */
+  animation: petalFall linear forwards;
+}
+
+@keyframes petalFall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg);
+  }
+
+  10% {
+    opacity: 0.7;
+    /* 基础透明度，JS中再随机微调 */
+  }
+
+  90% {
+    opacity: 0.5;
+    /* 中间透明度 */
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(360deg);
+    /* 落到屏幕底部+旋转 */
+  }
+}
